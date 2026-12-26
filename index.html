@@ -458,7 +458,7 @@ function traduci(){document.documentElement.lang=lang;$('burst').innerHTML=`<div
   if(!$('avviso').hidden)rifai(false);if(res)$('count').textContent=res.P.length.toLocaleString(lang)+' '+t('strass');ui()}
 
 /* ---------- CARTUCCE ---------- */
-let logoRes,fine=null;const daHash=()=>({'#senticocca':'senti','#base':'base'})[location.hash];
+let logoRes,fine=null;const daHash=()=>({'#senticocca':'senti','#base':'base'})[location.hash]||(/\/senti-?cocca(\/|$)/i.test(location.pathname)?'senti':undefined);
 function muro(){const cu=getComputedStyle(document.documentElement).getPropertyValue('--wall').trim(),pz=kid=='senti'?`<g fill="${cu}"><path d="${LG[0]}"/><path d="${LG[1]}"/></g><g fill="${cu}" transform="translate(112 46)"><path d="${LG[0]}"/><path d="${LG[1]}"/></g><g fill="${cu}" transform="translate(112 -46)"><path d="${LG[0]}"/><path d="${LG[1]}"/></g>`:`<path fill="${cu}" d="${FI}"/><path fill="${cu}" transform="translate(112 46)" d="M50 3 64 35 98 38 72 61 80 95 50 77 20 95 28 61 2 38 36 35z"/><path fill="${cu}" transform="translate(112 -46)" d="M50 3 64 35 98 38 72 61 80 95 50 77 20 95 28 61 2 38 36 35z"/>`;
   $('wall').style.background=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 92" width="560" height="230">${pz}</svg>`)}")`;}
 const stati={};
